@@ -1,0 +1,28 @@
+name: RC27 independently re-download original primary sources
+on:
+  push:
+    branches:
+      - dev/rc27-fresh-archive-legal-gate
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  readback:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: rc24-official-primary-source-snapshot
+          run-id: '44408980803'
+          github-token: ${{ github.token }}
+          path: source-readback
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify exact downloaded source bytes, provenance history and row conservation
+        run: python3 scripts/verify_rc27_extracted_members.py source-readback evidence/rc24_acquisition_round2.json
