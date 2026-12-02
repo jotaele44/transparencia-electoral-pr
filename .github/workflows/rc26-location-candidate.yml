@@ -1,8 +1,9 @@
-name: RC26 pinned admin-only location contract candidate
+name: RC27 pinned admin-only location contract candidate
 on:
   push:
     branches:
       - dev/rc26-source-readback-schema
+      - dev/rc27-fresh-archive-legal-gate
   workflow_dispatch:
 permissions:
   contents: read
