@@ -51,5 +51,6 @@
     "independent_legal_security_privacy_evidence_QA": "OPEN"
   },
   "release_status": "AUDIT_ONLY",
-  "production_authorized": false
+  "production_authorized": false,
+  "site_original_authority_independently_certified": false
 }
