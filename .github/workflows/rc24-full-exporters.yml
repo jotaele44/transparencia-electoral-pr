@@ -1,8 +1,9 @@
-name: RC26 full pinned exporter and consumer isolation
+name: RC27 full pinned exporter and consumer isolation
 on:
   push:
     branches:
       - dev/rc26-source-readback-schema
+      - dev/rc27-fresh-archive-legal-gate
   workflow_dispatch:
 permissions:
   contents: read
