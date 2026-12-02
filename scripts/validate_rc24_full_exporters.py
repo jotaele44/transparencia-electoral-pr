@@ -6,6 +6,7 @@ No real source polling, voter records, production writes or producer-repo change
 """
 from __future__ import annotations
 import argparse,csv,json,os,shutil,subprocess,sys,tempfile
+from datetime import datetime, timezone
 from pathlib import Path
 
 PINS={
@@ -52,7 +53,7 @@ def main():
  validate=hub_validator(h)
  helper_src=u/"packages/prii_export_utils/src"
  env=os.environ.copy();env["PYTHONPATH"]=str(helper_src)+os.pathsep+env.get("PYTHONPATH","")
- now="2026-11-18T18:00:00Z"
+ # Test fresh synthetic capture to exercise the intended synthetic-row rejection\n # rather than the unrelated 168-hour production staleness guard.\n now=datetime.now(timezone.utc).isoformat().replace("+00:00","Z")
  with tempfile.TemporaryDirectory(prefix="rc24-exporters-") as td:
   w=Path(td)
   # Centinelas: full CLI export from a one-row synthetic signal ledger and registry.
