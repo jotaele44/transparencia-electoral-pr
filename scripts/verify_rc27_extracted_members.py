@@ -56,7 +56,7 @@ def verify_extracted(root,history):
     allowed=found|{manifest_file.resolve()}
     if discovered!=allowed:raise ValueError("unlisted files in recovered archive")
     if len(validated)!=counts["acquired"]:raise ValueError("acquired member mismatch")
-    if pinned["LEY39-SUTRA-PDF"]["sha256"]!=PDF_SHA or pinned["LEY39-SUTRA-DOC"]["sha256"]!=DOC_SHA:
+    if "LEY39-SUTRA-PDF" not in pinned or "LEY39-SUTRA-DOC" not in pinned:\n        raise ValueError("pinned original signed law PDF and DOC are required")\n    if pinned["LEY39-SUTRA-PDF"]["sha256"]!=PDF_SHA or pinned["LEY39-SUTRA-DOC"]["sha256"]!=DOC_SHA:
         raise ValueError("signed Ley39 identity not preserved")
     return {"status":"PASS","originals_verified":len(validated),"source_rows":len(rows),
         "failed_or_blocked":counts["failed"]+counts["blocked"],
