@@ -1,0 +1,92 @@
+{
+  "release": "RC28_META2028_LIBRARY_ARCHIVE_AND_HUB_ADMIN_CONTRACT",
+  "status": "AUDIT_ONLY",
+  "certified": false,
+  "production_authorized": false,
+  "main_merge_authorized": false,
+  "baseline": {
+    "rc23": "8d2d4b91b80a95d1517f4f5a2008663410d5b513",
+    "rc27": "58c0f70043f2cab40789dbc238a7c7bffa2daccd",
+    "main": "b90b4e78f3e6cd66f5e78d508ad590a15e569eb0",
+    "hub_main_base": "048931c3ae1334ec16ad0d9a0b9ede4cb2958506",
+    "hub_dev_candidate": "217d80c3daae20427e8c0a94eacbe1e330c7f98b"
+  },
+  "archive": {
+    "storage": "CHATGPT_LIBRARY",
+    "archive_path": "/META2028/Evidence/rc24-round2-primary-originals-2026-11-18.zip",
+    "restoration_receipt_path": "/META2028/Evidence/rc28-library-restore-verification.json",
+    "source_zip_sha256": "553be37c5b5931b1c0e6ff92c652d102c5527772aadf4a4dac32e429fccf95cf",
+    "size_bytes": 23556527,
+    "originals_verified": 14,
+    "originals_requested": 15,
+    "failed_acquisitions": 1,
+    "unlisted_members": 0,
+    "library_upload": "PASS",
+    "library_roundtrip_readback": "PASS",
+    "archive_member_hashes": "14_OF_14_PASS",
+    "separate_temporary_extraction_restore": "PASS",
+    "ZIP_CRC": "PASS",
+    "library_persistence": "COPY_SAVED_TO_LIBRARY_NOT_WORM",
+    "independent_disaster_recovery_site": "NOT_CERTIFIED",
+    "offdevice_independent_restore": "NOT_CERTIFIED",
+    "original_evidence_signature_verification": "NOT_PERFORMED"
+  },
+  "hub_contract": {
+    "changed_repo": "jotaele44/thehub-pr",
+    "isolation_branch": "dev/rc28-admin-location-contract",
+    "exact_head": "217d80c3daae20427e8c0a94eacbe1e330c7f98b",
+    "original_main_preserved": "048931c3ae1334ec16ad0d9a0b9ede4cb2958506",
+    "original_observation_schema_sha256": "a34b164d53aac42d15461b384ea9b5c3fe35706131a0ab14b1fb388b170d307a",
+    "candidate_observation_schema_sha256": "e4c2cf98d3d5d34841114d3fd44c421784e245e9f7937851600afca887f6ddf7",
+    "candidate_exact_CI": "PASS",
+    "candidate_unittest_count": 9,
+    "frozen_manifest_reconciled": "PASS",
+    "pinned_full_cli_cent_source": "3b80bb5e5bae3df1d1a358ffc250d42887132991",
+    "pinned_export_helpers": "0f62e4bdde10b5ac82787a329d6f15481ab9c7f0",
+    "real_full_Centinelas_CLI_test": "PASS_SYNTHETIC",
+    "real_Hub_dev_package_validation": "PASS_SYNTHETIC",
+    "negative_location_cases": "PASS",
+    "no_synthetic_point_geometry": "PASS",
+    "corruption_and_package_restore": "PASS",
+    "production_synthetic_rejection": "PASS",
+    "source_producer_main_modified": false,
+    "hub_main_modified": false,
+    "actual_release_authorized": false,
+    "actual_federation_live_consumers": "NOT_TESTED",
+    "real_multi_repo_production_rollback": "NOT_TESTED",
+    "governance_approval": "OPEN"
+  },
+  "source_open": {
+    "original_OSIPE_test_report": "NOT_RECOVERED",
+    "original_OSIPE_schedule": "NOT_RECOVERED",
+    "tested_build_and_deployment_receipts": "NOT_RECOVERED",
+    "independent_osiPE_security_QA": "NOT_RECOVERED",
+    "signed_2028_JAVAA_regulation": "NOT_RECOVERED",
+    "CEE_hosted_full_2028_calendar": "NOT_RECOVERED",
+    "event_denominator": null,
+    "amendment_denominator": null,
+    "law39_original_pdf": "FROZEN_IN_ARCHIVE",
+    "law39_2026_04_08_vs_04_09": "UNRESOLVED_LEGAL_INTERPRETATION",
+    "MoneySweep_stream": "PINNED_CONTRACT_BLOCKED"
+  },
+  "independent_QA": {
+    "legal": "NOT_PERFORMED",
+    "security": "NOT_PERFORMED",
+    "privacy": "NOT_PERFORMED",
+    "evidence": "NOT_PERFORMED",
+    "release_reviewer_independence": "NOT_VERIFIED"
+  },
+  "safety": {
+    "main_writes": 0,
+    "production_deploys": 0,
+    "live_voter_records": 0,
+    "automated_enforcement": 0,
+    "unreviewed_public_allegations": 0
+  },
+  "rollback": {
+    "transparencia_ref": "58c0f70043f2cab40789dbc238a7c7bffa2daccd",
+    "hub_ref": "048931c3ae1334ec16ad0d9a0b9ede4cb2958506",
+    "authorization_required": true,
+    "lease_check_required": true
+  }
+}
