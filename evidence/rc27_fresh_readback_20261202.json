@@ -1,0 +1,55 @@
+{
+  "release": "RC27_PRIMARY_ARTIFACT_READBACK",
+  "retrieval_utc": "2026-12-02T15:16:41.882058+00:00",
+  "source_branch": "dev/rc24-primary-record-recovery",
+  "reused_rc26_commit": "ecc4e1919ec848c81e6868b98dada8c8ece74d73",
+  "preserved_main": "b90b4e78f3e6cd66f5f78d508ad590a15e569eb0",
+  "archive": {
+    "workflow_run_id": 44408980803,
+    "artifact_id": 14475213513,
+    "name": "rc24-official-primary-source-snapshot",
+    "size_bytes": 23556527,
+    "sha256": "553be37c5b5931b1c0e6ff92c652d102c5527772aadf4a4dac32e429fccf95cf",
+    "retention_expires": "2027-02-16T22:10:33Z",
+    "round_trip_current_container": "PASS_2026_12_02",
+    "zip_crc": "PASS",
+    "requested": 15,
+    "acquired": 14,
+    "failed": 1,
+    "blocked": 0,
+    "member_count": 14,
+    "member_hashes_reverified": 14,
+    "unlisted_members": 0,
+    "independent_permanent_archive": false,
+    "offdevice_restore_tested": false
+  },
+  "originals": {
+    "ley39_pdf_sha256": "167bb21cc824ffcff256713cc4f3c640baa381b29c8f55c0074dbdd1df811f00",
+    "ley39_doc_sha256": "fb414ae1a184c81902d58d285c61034f24f378cd0900df9241ba8ed18904a7ae",
+    "original_cee_ac_26_110_sha256": "a07cd66e5e3cdf471902faa07489c0e2329f7be2b7126046bf601aecd95ab962"
+  },
+  "legal": {
+    "original_law_approval_date": "2026-03-10",
+    "original_section69": "Esta Ley comenzará a regir a los treinta (30) días después de su aprobación.",
+    "civil_days_after_calculated": "2026-04-09",
+    "sutra_official_index_effective_date": "2026-04-08",
+    "legal_adjudication": "OPEN_QUALIFIED_LEGAL_REVIEW",
+    "verified_page": "LEY39-SUTRA-PDF physical PDF page 51 of 52 printed page 51",
+    "federal_uocava_45_day_transmission_distinct_from_application": true
+  },
+  "unresolved": {
+    "osiPE_original_test_annex": "OPEN",
+    "osiPE_work_schedule": "OPEN",
+    "build_deployment_security": "OPEN",
+    "signed_2028_javaa": "OPEN",
+    "full_official_2028_calendar": "OPEN",
+    "calendar_event_denominator": null,
+    "calendar_amendment_denominator": null,
+    "centinelas_hub_municipality_location_conflict": "OPEN",
+    "moneysweep_pinned_source_monitors": "BLOCKED",
+    "production_cross_repo_restore": "NOT_TESTED",
+    "independent_legal_security_privacy_evidence_QA": "OPEN"
+  },
+  "release_status": "AUDIT_ONLY",
+  "production_authorized": false
+}
