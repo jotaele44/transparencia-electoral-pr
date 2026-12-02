@@ -1,0 +1,62 @@
+{
+  "release": "RC27",
+  "classification": "AUDIT_ONLY",
+  "certified": false,
+  "production_authorized": false,
+  "main_merge_authorized": false,
+  "baseline": {
+    "rc23": "8d2d4b91b80a95d1517f4f5a2008663410d5b513",
+    "rc24": "edc54ab9a2ba7cea1a64e61bdb90b44839e0e647",
+    "rc25": "6dfb162aa5ba7553d655e1953f4230b28bfcddce",
+    "rc26": "ecc4e1919ec848c81e6868b98dada8c8ece74d73",
+    "main": "b90b4e78f3e6cd66f5f78d508ad590a15e569eb0"
+  },
+  "new_evidence": {
+    "source_receipt": "evidence/rc27_fresh_readback_20261202.json",
+    "archive_size": 23556527,
+    "archive_sha256": "553be37c5b5931b1c0e6ff92c652d102c5527772aadf4a4dac32e429fccf95cf",
+    "original_member_sha256s_reverified_in_current_session": 14,
+    "source_requested": 15,
+    "source_failed": 1,
+    "original_ley39_pdf_reverified": true,
+    "original_ley39_doc_reverified": true,
+    "section_69_pdf_page_51_visually_checked": true,
+    "law_effectivity_legal_certification": "OPEN",
+    "official_index_date": "2026-04-08",
+    "computed_candidate_date": "2026-04-09",
+    "offdevice_permanent_archive": "NOT_VERIFIED",
+    "offdevice_restore": "NOT_TESTED"
+  },
+  "verification": {
+    "exact_head_unit_tests": "PENDING_CI",
+    "exact_head_pinned_full_exporters": "PENDING_CI",
+    "exact_head_location_contract_candidate": "PENDING_CI",
+    "exact_head_artifact_redownload_and_14_hashes": "PENDING_CI",
+    "prior_real_Centinelas_location_conflict": "OPEN",
+    "schema_candidate_not_approved": true,
+    "actual_cross_repo_production_rollback": "NOT_PERFORMED",
+    "independent_legal_security_privacy_evidence_QA": "NOT_PERFORMED"
+  },
+  "missing": {
+    "osiPE_test_report_annex": "OPEN",
+    "osiPE_work_schedule": "OPEN",
+    "osiPE_version_deployment_security": "OPEN",
+    "signed_2028_javaa": "OPEN",
+    "full_CEE_2028_calendar": "OPEN",
+    "calendar_event_denominator": null,
+    "amendment_denominator": null,
+    "MoneySweep_source_monitor": "BLOCKED"
+  },
+  "safety": {
+    "main_writes": 0,
+    "source_repo_writes": 0,
+    "production_activations": 0,
+    "real_voter_records": 0,
+    "public_real_case_alerts": 0
+  },
+  "rollback": {
+    "exact_rc26": "ecc4e1919ec848c81e6868b98dada8c8ece74d73",
+    "explicit_authorization_required": true,
+    "lease_check_required": true
+  }
+}
