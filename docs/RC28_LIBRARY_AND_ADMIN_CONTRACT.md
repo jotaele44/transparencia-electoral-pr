@@ -1,0 +1,22 @@
+# RC28 — Library evidence copy, independent restore and Hub administrative location contract
+
+## Preserved exact refs
+Transparencia RC27 `58c0f70043f2cab40789dbc238a7c7bffa2daccd`; Transparencia main `b90b4e78f3e6cd66f5e78d508ad590a15e569eb0`. Hub main protected from candidate base `048931c3ae1334ec16ad0d9a0b9ede4cb2958506`. Branches are isolated development only; no merge, production or federation activation.
+
+## Durable copy and test
+The recovered RC24 source archive was copied to ChatGPT Library `/META2028/Evidence/rc24-round2-primary-originals-2026-11-18.zip`. The original RC27 readback receipt and fresh RC28 restore receipt were also saved in the Library. The archive was retrieved from Library to a separate container path and SHA-256 checked against immutable GitHub prior receipt: `553be37c5b5931b1c0e6ff92c652d102c5527772aadf4a4dac32e429fccf95cf`, 23,556,527 bytes. ZIP CRC and all 14 original member bytes/hashes passed; 15 requested = 14 acquired + 1 unavailable OGP Civil Code. An additional independent temporary extraction/restore verified 14 member hashes and row conservation. Original signed Ley39 PDF/DOC and CEE-AC-26-110 are present.
+
+This is a *persistent Library copy and local-restoration check*. It is neither a demonstrated independent second disaster-recovery site nor certified WORM, litigation hold, immutable object locking or independently authenticated legal origin. No off-device restore certification and no autonomous recovery assertion. Do not commit source original PDFs or their raw payloads to Git. A user-authorized immutable destination and independently exercised recovery remain needed to certify archival durability.
+
+## Real Centinelas → Hub administrative location schema
+The current Hub main still rejects `location: {"municipality":"San Juan"}` because every location requires WGS84 `lat` and `lon`. RC26 already verified a disposable in-memory candidate. RC28 advances this through the **isolated TheHub development branch** `dev/rc28-admin-location-contract`, exact head `217d80c3daae20427e8c0a94eacbe1e330c7f98b`. It broadens the schema to accept either an authentic WGS84 point or a nonempty municipality-only location with no lat/lon. It forbids empty, half-point, invalid and altitude-only locations. No centroid, point, polygon or municipality identity inferred. Candidate source schema SHA256 `e4c2cf98d3d5d34841114d3fd44c421784e245e9f7937851600afca887f6ddf7`; `schemas/FROZEN.sha256` reconciled on branch only. Nine isolated schema negative tests and freeze check PASS.
+
+A separate RC28 immutable-ref test performs the pinned Centinelas full CLI export on synthetic source rows, checks row conservation, proves unchanged Hub baseline rejects the admin-only location, proves Hub development candidate accepts the actual full producer package, preserves raw municipality and zero point geometry, detects deliberately corrupted source rows, restores its disposable package, and rejects synthetic data in production mode. TheHub main, Centinelas main, original producers and production have **not changed**. This is not live Federation acceptance, release authorization or multi-repository recovery certification.
+
+## Primary source discoveries and remaining blockers
+Targeted searches of the official CEE agreements, regulations and resolutions indexes did not recover the OSIPE test report annex or requested implementation schedule, tested eRE/eJAVAA build and deployment acceptance, independently reviewed cybersecurity report, signed operative 2028 JAVAA rules, or the complete authoritative CEE-hosted calendar/amendments. The PIP commissioner's revised calendar copy remains a separately scoped manifestation, not the certified CEE original. Source search non-observation proves neither document absence nor misconduct. Event and amendment denominators remain unknown.
+
+Original signed Ley39 PDF and DOC bytes were recovered and rehashed, but the index-effective date April 8 versus original-clause candidate April 9 needs qualified legal review; no final effectivity or compliance judgment is claimed. Independent security, legal, privacy and evidence QA are not performed. MoneySweep source-monitor support and actual Federation recovery remain blocked.
+
+## Certification
+Only byte integrity and isolated schema/CLI software tests PASS. Independent archive availability/DR, source completeness, consumer deployment and external QA OPEN. **AUDIT_ONLY; no production release or main merge.**
