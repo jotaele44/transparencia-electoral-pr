@@ -1,8 +1,9 @@
-name: RC26 isolated evidence regressions
+name: RC27 isolated evidence regressions
 on:
   push:
     branches:
       - dev/rc26-source-readback-schema
+      - dev/rc27-fresh-archive-legal-gate
   workflow_dispatch:
 permissions:
   contents: read
