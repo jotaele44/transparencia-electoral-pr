@@ -23,7 +23,11 @@ def check_pin(name,path):
 def run(cmd,cwd,env=None,expect=0):
  p=subprocess.run(cmd,cwd=cwd,env=env,text=True,capture_output=True)
  if p.returncode!=expect:
-  raise AssertionError(f"command rc={p.returncode}, expected={expect}: {cmd}\nSTDOUT:\n{p.stdout}\nSTDERR:\n{p.stderr}")
+  raise AssertionError(f"command rc={p.returncode}, expected={expect}: {cmd}
+STDOUT:
+{p.stdout}
+STDERR:
+{p.stderr}")
  return p
 def hub_validator(hub):
  sys.path.insert(0,str(hub/"src"))
@@ -38,7 +42,8 @@ def corruption_and_restore(validate,pkg,label,work):
  source=pkg/"sources.jsonl"
  if not source.exists():raise AssertionError(f"{label}: missing sources.jsonl")
  original=source.read_bytes()
- source.write_bytes(original+b'{"tampered":true}\n')
+ source.write_bytes(original+b'{"tampered":true}
+')
  if not validate(pkg,validate_rows=True):raise AssertionError(f"{label}: TheHub failed to detect tampered package")
  shutil.rmtree(pkg)
  shutil.copytree(snapshot,pkg)
@@ -53,7 +58,9 @@ def main():
  validate=hub_validator(h)
  helper_src=u/"packages/prii_export_utils/src"
  env=os.environ.copy();env["PYTHONPATH"]=str(helper_src)+os.pathsep+env.get("PYTHONPATH","")
- # Test fresh synthetic capture to exercise the intended synthetic-row rejection\n # rather than the unrelated 168-hour production staleness guard.\n now=datetime.now(timezone.utc).isoformat().replace("+00:00","Z")
+ # Test fresh synthetic capture to exercise the intended synthetic-row rejection
+ # rather than the unrelated 168-hour production staleness guard.
+ now=datetime.now(timezone.utc).isoformat().replace("+00:00","Z")
  with tempfile.TemporaryDirectory(prefix="rc24-exporters-") as td:
   w=Path(td)
   # Centinelas: full CLI export from a one-row synthetic signal ledger and registry.
@@ -65,7 +72,8 @@ def main():
    "is_synthetic":True,"agencies":["CEE"],"municipalities":["San Juan"],
    "signal_stage":"under_review","beat":"electoral_process","evidence_tier":"T1",
    "handoff_status":"not_handed_off","deadline_date":"2028-09-20"}
-  c_ledger.write_text(json.dumps(signal)+"\n",encoding="utf-8")
+  c_ledger.write_text(json.dumps(signal)+"
+",encoding="utf-8")
   c_registry=w/"centinelas-registry.csv"
   with c_registry.open("w",newline="",encoding="utf-8") as fh:
    wr=csv.DictWriter(fh,fieldnames=["source_id","name","source_family","active","scrape_method"])
@@ -89,7 +97,8 @@ def main():
   signal_no_location=dict(signal);signal_no_location["signal_id"]="rc24-synthetic-signal-no-location"
   signal_no_location["matter_id"]="rc24-synthetic-matter-no-location";signal_no_location["municipalities"]=[]
   c_ledger_no_location=w/"centinelas-signals-no-location.jsonl"
-  c_ledger_no_location.write_text(json.dumps(signal_no_location)+"\n",encoding="utf-8")
+  c_ledger_no_location.write_text(json.dumps(signal_no_location)+"
+",encoding="utf-8")
   c_out_valid=w/"centinelas-output-no-location"
   run([sys.executable,"scripts/federation_export.py","--ledger",str(c_ledger_no_location),"--sources",str(c_registry),
       "--out",str(c_out_valid),"--mode","test"],c,env,0)
@@ -106,18 +115,22 @@ def main():
   shutil.copytree(s,s_copy,ignore=shutil.ignore_patterns(".git"))
   hydro=s_copy/"manifests/pr_hydrography/source_registry.csv"
   hydro.parent.mkdir(parents=True,exist_ok=True)
-  hydro.write_text("source_id,authority,universe,refresh_policy,evidence_tier,endpoint\n",encoding="utf-8")
+  hydro.write_text("source_id,authority,universe,refresh_policy,evidence_tier,endpoint
+",encoding="utf-8")
   missing=s_copy/"configs/missing_persons_sources.yaml"
   missing.parent.mkdir(parents=True,exist_ok=True)
-  missing.write_text("sources: {}\n",encoding="utf-8")
+  missing.write_text("sources: {}
+",encoding="utf-8")
   s_pkg=w/"spiderweb-input";s_pkg.mkdir()
   src={"source_id":"rc24-synthetic-spider-source","kind":"fixture","confidence":0,
        "is_synthetic":True,"first_seen_at":now}
   rec={"id":"rc24-synthetic-observation-001","source_id":src["source_id"],
        "observation_type":"structure_sighting","observed_at":now,"confidence":0,
        "is_synthetic":True,"geometry":{"type":"Point","coordinates":[-66.1057,18.4655]}}
-  (s_pkg/"sources.jsonl").write_text(json.dumps(src)+"\n",encoding="utf-8")
-  (s_pkg/"observations.jsonl").write_text(json.dumps(rec)+"\n",encoding="utf-8")
+  (s_pkg/"sources.jsonl").write_text(json.dumps(src)+"
+",encoding="utf-8")
+  (s_pkg/"observations.jsonl").write_text(json.dumps(rec)+"
+",encoding="utf-8")
   s_out=w/"spiderweb-output"
   r=run([sys.executable,"scripts/federation_export.py","--package",str(s_pkg),"--out",str(s_out),
       "--mode","test","--no-ppp-geometry"],s_copy,env,0)
