@@ -1,0 +1,61 @@
+name: RC28 pinned Centinelas full exporter against isolated Hub schema
+on:
+  push:
+    branches:
+      - dev/rc28-library-archive-hub-contract
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  isolated-real-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: jotaele44/centinelas-pr
+          ref: 3b80bb5e5bae3df1d1a358ffc250d42887132991
+          path: deps/centinelas
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/federation_export.py
+            scripts/prii_export_utils.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          repository: jotaele44/thehub-pr
+          ref: 048931c3ae1334ec16ad0d9a0b9ede4cb2958506
+          path: deps/hub-base
+          persist-credentials: false
+          sparse-checkout: |
+            schemas/federation_observation.schema.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          repository: jotaele44/thehub-pr
+          ref: 217d80c3daae20427e8c0a94eacbe1e330c7f98b
+          path: deps/hub-candidate
+          persist-credentials: false
+          sparse-checkout: |
+            src/hub
+            schemas
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          repository: jotaele44/thehub-pr
+          ref: 0f62e4bdde10b5ac82787a329d6f15481ab9c7f0
+          path: deps/helpers
+          persist-credentials: false
+          sparse-checkout: |
+            packages/prii_export_utils/src
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install pinned compatibility test dependencies
+        run: python3 -m pip install jsonschema==4.25.1 PyYAML==6.0.2
+      - name: Execute actual immutable producer CLI against isolated Hub contract
+        run: python3 scripts/validate_rc28_pinned_admin_contract.py --centinelas deps/centinelas --hub_base deps/hub-base --hub_candidate deps/hub-candidate --helpers deps/helpers
